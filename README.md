@@ -149,12 +149,6 @@ Alternatively, the environment variables
 * `--provisioning PATH` selects an existing custom `provisioning.json` and its pairing labels.
 * `--default-provisioning` explicitly selects the published development codes. Pass the same provisioning option to `scripts/check-build.py` and `scripts/flash.py`; with no option they check the local board family's saved credentials.
 
-### CI and Releases
-
-GitHub Actions runs the driver tests and builds both MCU variants on every branch push and pull request, or when started manually. Builds use `--default-provisioning` with USB and console disabled. The build checker verifies the published passcode, discriminator, salt and verifier in both Kconfig and compiled headers. Download each board's firmware from the workflow run's artifacts.
-
-Pushing a `v*` tag builds both variants and publishes a GitHub release with `firmware.zip` and a `SHA256SUMS` file for the archive. The ZIP includes HEX/ELF files for both boards, the nRF52840 UF2, installation instructions, version/build information, and checksums. Tags containing a hyphen, such as `v1.1.0-rc.1`, create prereleases. Update `VERSION` before tagging when changing the firmware version.
-
 ## Matter Commissioning
 
 An uncommissioned boot opens BLE commissioning for 15 minutes. Add the accessory using a Matter controller and Thread border router.
@@ -183,9 +177,4 @@ Commissioning values use the defaults:
 
 ### Factory reset
 
-Hold **SW1 for five seconds**, then release it. The firmware erases all existing
-Matter pairings (fabrics), Matter operational settings and the saved Thread
-network, then reboots and opens its 15-minute BLE pairing window. The provisioned
-passcode, discriminator, salt and verifier remain unchanged, so the same QR or
-manual pairing code works again. A shorter press cancels the reset. If SW1 is
-held during boot, release it before starting a new hold.
+Hold **SW1 for five seconds**, to factory reset the device.
